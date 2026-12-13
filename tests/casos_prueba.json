@@ -1,0 +1,388 @@
+{
+  "entrada": [
+    {
+      "nombre": "relato mínimo válido",
+      "valido": true,
+      "payload": {
+        "relato_cliente": "Cho"
+      }
+    },
+    {
+      "nombre": "relato válido con tipo declarado",
+      "valido": true,
+      "payload": {
+        "relato_cliente": "Me chocaron el auto ayer en la esquina.",
+        "tipo_siniestro_declarado": "colision"
+      }
+    },
+    {
+      "nombre": "relato válido con espacios externos",
+      "valido": true,
+      "payload": {
+        "relato_cliente": "  Robaron el auto  "
+      }
+    },
+    {
+      "nombre": "relato vacío",
+      "valido": false,
+      "payload": {
+        "relato_cliente": ""
+      }
+    },
+    {
+      "nombre": "relato solo con espacios",
+      "valido": false,
+      "payload": {
+        "relato_cliente": "   "
+      }
+    },
+    {
+      "nombre": "relato menor al mínimo",
+      "valido": false,
+      "payload": {
+        "relato_cliente": "ab"
+      }
+    },
+    {
+      "nombre": "tipo declarado inválido",
+      "valido": false,
+      "payload": {
+        "relato_cliente": "Se rompió el parabrisas.",
+        "tipo_siniestro_declarado": "granizo"
+      }
+    },
+    {
+      "nombre": "campo extra no permitido",
+      "valido": false,
+      "payload": {
+        "relato_cliente": "Se rompió el parabrisas.",
+        "campo_extra": "no permitido"
+      }
+    },
+    {
+      "nombre": "relato con tipo incorrecto",
+      "valido": false,
+      "payload": {
+        "relato_cliente": 123
+      }
+    }
+  ],
+  "salida": [
+    {
+      "nombre": "siniestro claro",
+      "valido": true,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión en una esquina.",
+        "hechos_identificados": [
+          "Colisión en una esquina."
+        ],
+        "datos_faltantes": [
+          "Fecha y hora del hecho."
+        ],
+        "requiere_revision_humana": true,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "siniestro identificado con narración ambigua",
+      "valido": true,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "ambiguo",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado menciona un choque, pero no precisa cómo ocurrió.",
+        "hechos_identificados": [
+          "El asegurado menciona un choque."
+        ],
+        "datos_faltantes": [
+          "Describir cómo ocurrió el choque."
+        ],
+        "requiere_revision_humana": true,
+        "confianza": 0.55
+      }
+    },
+    {
+      "nombre": "siniestro con relato contradictorio",
+      "valido": true,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "contradictorio",
+        "tipo_siniestro": "no_identificado",
+        "relato_estructurado": "El asegurado brinda versiones incompatibles sobre el hecho.",
+        "hechos_identificados": [
+          "El asegurado menciona dos versiones del hecho."
+        ],
+        "datos_faltantes": [
+          "Aclarar la secuencia de los hechos."
+        ],
+        "requiere_revision_humana": true,
+        "confianza": 0.3
+      }
+    },
+    {
+      "nombre": "consulta no relacionada con un siniestro",
+      "valido": true,
+      "payload": {
+        "es_siniestro": false,
+        "estado_relato": "claro",
+        "tipo_siniestro": "no_identificado",
+        "relato_estructurado": "El asegurado consulta por los requisitos para denunciar un siniestro.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.95
+      }
+    },
+    {
+      "nombre": "detección de siniestro indeterminada",
+      "valido": true,
+      "payload": {
+        "es_siniestro": null,
+        "estado_relato": "ambiguo",
+        "tipo_siniestro": "no_identificado",
+        "relato_estructurado": "No puede determinarse si el mensaje refiere a un siniestro.",
+        "hechos_identificados": [],
+        "datos_faltantes": [
+          "Aclarar si desea denunciar un siniestro."
+        ],
+        "requiere_revision_humana": true,
+        "confianza": 0.4
+      }
+    },
+    {
+      "nombre": "siniestro sin tipo identificable",
+      "valido": true,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "no_identificado",
+        "relato_estructurado": "El asegurado informa un daño en el vehículo sin precisar la causa.",
+        "hechos_identificados": [
+          "Daño en el vehículo."
+        ],
+        "datos_faltantes": [
+          "Describir cómo se produjo el daño."
+        ],
+        "requiere_revision_humana": true,
+        "confianza": 0.6
+      }
+    },
+    {
+      "nombre": "siniestro con listas vacías",
+      "valido": true,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "robo",
+        "relato_estructurado": "El asegurado denuncia el robo del vehículo.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.8
+      }
+    },
+    {
+      "nombre": "no siniestro con tipo identificado",
+      "valido": false,
+      "payload": {
+        "es_siniestro": false,
+        "estado_relato": "claro",
+        "tipo_siniestro": "robo",
+        "relato_estructurado": "El asegurado consulta por una póliza.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "detección indeterminada con tipo identificado",
+      "valido": false,
+      "payload": {
+        "es_siniestro": null,
+        "estado_relato": "ambiguo",
+        "tipo_siniestro": "robo",
+        "relato_estructurado": "No puede determinarse si el mensaje refiere a un siniestro.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.4
+      }
+    },
+    {
+      "nombre": "detección indeterminada con relato claro",
+      "valido": false,
+      "payload": {
+        "es_siniestro": null,
+        "estado_relato": "claro",
+        "tipo_siniestro": "no_identificado",
+        "relato_estructurado": "No puede determinarse si el mensaje refiere a un siniestro.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.4
+      }
+    },
+    {
+      "nombre": "revisión humana desactivada",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": false,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "confianza menor al mínimo",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": -0.01
+      }
+    },
+    {
+      "nombre": "confianza mayor al máximo",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 1.01
+      }
+    },
+    {
+      "nombre": "relato estructurado vacío",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "hecho identificado vacío",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [
+          ""
+        ],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "dato faltante vacío",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [
+          "   "
+        ],
+        "requiere_revision_humana": true,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "campo extra no permitido en salida",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.9,
+        "campo_extra": "no permitido"
+      }
+    },
+    {
+      "nombre": "estado de relato inválido",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "confuso",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "tipo de siniestro inválido",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "granizo",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "es_siniestro con tipo incorrecto",
+      "valido": false,
+      "payload": {
+        "es_siniestro": "true",
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true,
+        "confianza": 0.9
+      }
+    },
+    {
+      "nombre": "salida sin confianza",
+      "valido": false,
+      "payload": {
+        "es_siniestro": true,
+        "estado_relato": "claro",
+        "tipo_siniestro": "colision",
+        "relato_estructurado": "El asegurado reporta una colisión.",
+        "hechos_identificados": [],
+        "datos_faltantes": [],
+        "requiere_revision_humana": true
+      }
+    }
+  ]
+}
